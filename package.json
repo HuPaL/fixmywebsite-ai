@@ -1,0 +1,30 @@
+{
+  "name": "fixmywebsite-ai",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "@vueuse/core": "^15.1.0",
+    "bullmq": "^6.7.13",
+    "ioredis": "^5.11.1",
+    "lighthouse": "^13.7.0",
+    "nuxt": "^4.7.1",
+    "playwright": "^1.65.2",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
