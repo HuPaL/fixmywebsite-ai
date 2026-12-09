@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PASSWORD_MIN_LENGTH, registerSchema } from '#shared/schemas/auth'
+import { PASSWORD_REQUIREMENTS, registerSchema } from '#shared/schemas/auth'
 
 definePageMeta({ layout: 'auth', middleware: 'guest' })
 useSeoMeta({ title: 'Create account - FixMyWebsite AI', robots: 'noindex' })
@@ -14,7 +14,7 @@ const confirmationSentTo = ref<string | null>(null)
 
 async function onSubmit() {
   formError.value = null
-  const values = validate({ ...form, displayName: form.displayName || undefined })
+  const values = validate(form)
   if (!values) return
 
   submitting.value = true
@@ -48,11 +48,13 @@ async function onSubmit() {
     <template v-else>
       <form class="mt-4 space-y-4" novalidate @submit.prevent="onSubmit">
         <UiAlert v-if="formError">{{ formError }}</UiAlert>
+        <p class="text-sm text-slate-600">All fields are required.</p>
 
         <UiInput
           v-model="form.displayName"
-          label="Name (optional)"
+          label="Name"
           autocomplete="name"
+          required
           :error="fieldErrors.displayName"
         />
         <UiInput
@@ -60,6 +62,7 @@ async function onSubmit() {
           label="Email"
           type="email"
           autocomplete="email"
+          required
           :error="fieldErrors.email"
         />
         <UiInput
@@ -67,7 +70,8 @@ async function onSubmit() {
           label="Password"
           type="password"
           autocomplete="new-password"
-          :hint="`At least ${PASSWORD_MIN_LENGTH} characters.`"
+          required
+          :hint="PASSWORD_REQUIREMENTS"
           :error="fieldErrors.password"
         />
         <UiInput
@@ -75,6 +79,7 @@ async function onSubmit() {
           label="Repeat password"
           type="password"
           autocomplete="new-password"
+          required
           :error="fieldErrors.confirmPassword"
         />
 
