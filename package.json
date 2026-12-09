@@ -8,11 +8,13 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "test": "vitest run",
+    "typecheck": "nuxt typecheck",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
     "@axe-core/playwright": "^4.14.1",
+    "@nuxtjs/supabase": "^2.1.0",
     "@supabase/supabase-js": "^2.120.0",
     "@vueuse/core": "^15.1.0",
     "bullmq": "^6.7.13",
@@ -28,6 +30,8 @@
     "@electric-sql/pglite": "^0.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
-    "vitest": "^5.1.2"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
   }
 }

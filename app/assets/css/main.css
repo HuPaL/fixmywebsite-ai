@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #0f1b33;
+  --color-navy-950: #0a1222;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  /* A modal dialog does not stop the page behind it from scrolling. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
