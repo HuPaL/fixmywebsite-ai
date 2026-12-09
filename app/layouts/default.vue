@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const user = useSupabaseUser()
+const displayName = useDisplayName()
 const { signOut } = useAuthActions()
 const signingOut = ref(false)
 
@@ -25,7 +26,7 @@ async function onSignOut() {
         <nav aria-label="Account" class="flex items-center gap-3 text-sm">
           <template v-if="user">
             <NuxtLink to="/dashboard" class="hover:underline">Dashboard</NuxtLink>
-            <span class="hidden text-slate-300 sm:inline">{{ user.email }}</span>
+            <span class="hidden text-slate-300 sm:inline">{{ displayName }}</span>
             <UiButton variant="secondary" :loading="signingOut" @click="onSignOut">Sign out</UiButton>
           </template>
           <template v-else>

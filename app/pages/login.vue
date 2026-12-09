@@ -34,12 +34,14 @@ async function onSubmit() {
 
     <form class="mt-4 space-y-4" novalidate @submit.prevent="onSubmit">
       <UiAlert v-if="formError">{{ formError }}</UiAlert>
+      <p class="text-sm text-slate-600">All fields are required.</p>
 
       <UiInput
         v-model="form.email"
         label="Email"
         type="email"
         autocomplete="email"
+        required
         :error="fieldErrors.email"
       />
       <UiInput
@@ -47,6 +49,7 @@ async function onSubmit() {
         label="Password"
         type="password"
         autocomplete="current-password"
+        required
         :error="fieldErrors.password"
       />
 

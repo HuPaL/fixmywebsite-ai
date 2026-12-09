@@ -20,7 +20,7 @@ export function useAuthActions() {
       password: input.password,
       options: {
         // Stored in the user metadata and copied to profiles by a database trigger.
-        data: input.displayName ? { display_name: input.displayName } : undefined,
+        data: { display_name: input.displayName },
         emailRedirectTo: `${window.location.origin}/confirm`,
       },
     })
