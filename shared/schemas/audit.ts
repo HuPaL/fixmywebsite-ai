@@ -13,6 +13,19 @@ export interface AuditListItem {
   created_at: string
 }
 
+/** Row shape returned by GET /api/audits/:id. */
+export interface AuditDetail extends AuditListItem {
+  score_seo: number | null
+  score_performance: number | null
+  score_accessibility: number | null
+  score_ux: number | null
+  error_code: string | null
+  started_at: string | null
+  finished_at: string | null
+}
+
+export const auditIdSchema = z.uuid()
+
 const BLOCKED_SUFFIXES = ['.localhost', '.local', '.internal', '.localdomain', '.home.arpa']
 
 function isBlockedIpv4(octets: number[]): boolean {
