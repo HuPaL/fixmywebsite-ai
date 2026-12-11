@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createAuditSchema, isBlockedHostname, normalizeAuditUrl } from '../../shared/schemas/audit'
+import { auditIdSchema, createAuditSchema, isBlockedHostname, normalizeAuditUrl } from '../../shared/schemas/audit'
 
 describe('normalizeAuditUrl', () => {
   it.each([
@@ -72,5 +72,14 @@ describe('createAuditSchema', () => {
   it('ignores extra fields such as user_id', () => {
     const r = createAuditSchema.parse({ url: 'example.com', user_id: 'x', status: 'completed' })
     expect(Object.keys(r)).toEqual(['url'])
+  })
+})
+
+describe('auditIdSchema', () => {
+  it('accepts a uuid and rejects other values', () => {
+    expect(auditIdSchema.safeParse('3f1c2a4e-5b6d-4e8f-9a0b-1c2d3e4f5a6b').success).toBe(true)
+    for (const bad of ['', '123', 'not-a-uuid', "1' or '1'='1"]) {
+      expect(auditIdSchema.safeParse(bad).success).toBe(false)
+    }
   })
 })
